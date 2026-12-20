@@ -528,6 +528,7 @@ main { position: relative; z-index: 20; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
 
+
 @media (max-width: 900px) {
   html, body {
     overflow-x: hidden;
@@ -549,50 +550,61 @@ main { position: relative; z-index: 20; }
     font-size: 0.7rem;
   }
 
-  /* Aliniere perfecta intre fascicul, picatura si noduri */
+  /* Sina si picatura fixate curat in stanga */
   .drop-rail {
     left: 20px;
     width: 40px;
     transform: translateX(-50%);
   }
   .beam-track {
-    width: 16px;
+    width: 14px;
   }
   .falling-drop svg {
-    width: 34px;
-    height: 48px;
+    width: 32px;
+    height: 44px;
   }
   .drop-halo {
-    width: 46px;
-    height: 12px;
+    width: 42px;
+    height: 10px;
   }
 
-  /* Hero compact */
+  /* Hero aliniat ca sa nu se mai suprapuna cu picatura */
   .hero {
     min-height: 100svh;
-    padding: 88px 18px 40px;
+    padding: 88px 18px 40px 46px;
+    text-align: center;
   }
   .hero-lockup {
-    margin-top: -6vh;
+    margin-top: -4vh;
+    width: 100%;
   }
   .wordmark {
-    font-size: clamp(1.9rem, 11vw, 3rem);
-    letter-spacing: 0.22em;
-    padding-left: 0.22em;
+    font-size: clamp(1.8rem, 9.5vw, 2.8rem);
+    letter-spacing: 0.2em;
+    padding-left: 0.2em;
   }
   .hero-rule {
     margin: 18px auto 14px;
+    max-width: 240px;
   }
   .rule-gap {
-    width: 56px;
+    display: none;
+  }
+  .rule-line {
+    background: linear-gradient(to right, transparent, rgba(226, 232, 240, 0.5), transparent);
+  }
+  .rule-line.right {
+    display: none;
   }
   .hero-bottom-box {
-    margin-top: 130px;
-    padding: 14px 18px;
-    width: min(100%, 340px);
+    margin-top: 64px;
+    padding: 16px 18px;
+    width: 100%;
+    max-width: 320px;
   }
   .hero-sub {
     font-size: 0.86rem;
+    margin-bottom: 10px;
   }
 
   /* Sectiuni & carduri */
@@ -630,15 +642,15 @@ main { position: relative; z-index: 20; }
   /* Impact & Contact */
   .impact-section {
     min-height: auto;
-    padding: 80px 16px 64px;
+    padding: 80px 16px 64px 46px;
   }
   .impact-box {
     width: 100%;
-    padding: 32px 20px;
+    padding: 30px 20px;
     border-radius: 14px;
   }
   .impact-box h2 {
-    font-size: 1.65rem;
+    font-size: 1.55rem;
   }
   .impact-actions {
     flex-direction: column;
@@ -650,7 +662,7 @@ main { position: relative; z-index: 20; }
   }
 
   .footer {
-    padding: 18px 16px;
+    padding: 18px 16px 18px 46px;
     font-size: 0.72rem;
   }
   .modal-box {
