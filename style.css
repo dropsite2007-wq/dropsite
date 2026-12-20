@@ -527,15 +527,133 @@ main { position: relative; z-index: 20; }
 .reveal { opacity: 0; transform: translateY(28px); }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
+
 @media (max-width: 900px) {
-  .top-links { display: none; }
-  .drop-rail { left: 26px; transform: none; }
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+  }
+  .mini-brand {
+    font-size: 0.78rem;
+    letter-spacing: 0.24em;
+  }
+  .top-links {
+    display: none;
+  }
+  .top-cta {
+    padding: 7px 14px;
+    font-size: 0.7rem;
+  }
+
+  /* Aliniere perfecta intre fascicul, picatura si noduri */
+  .drop-rail {
+    left: 20px;
+    width: 40px;
+    transform: translateX(-50%);
+  }
+  .beam-track {
+    width: 16px;
+  }
+  .falling-drop svg {
+    width: 34px;
+    height: 48px;
+  }
+  .drop-halo {
+    width: 46px;
+    height: 12px;
+  }
+
+  /* Hero compact */
+  .hero {
+    min-height: 100svh;
+    padding: 88px 18px 40px;
+  }
+  .hero-lockup {
+    margin-top: -6vh;
+  }
+  .wordmark {
+    font-size: clamp(1.9rem, 11vw, 3rem);
+    letter-spacing: 0.22em;
+    padding-left: 0.22em;
+  }
+  .hero-rule {
+    margin: 18px auto 14px;
+  }
+  .rule-gap {
+    width: 56px;
+  }
+  .hero-bottom-box {
+    margin-top: 130px;
+    padding: 14px 18px;
+    width: min(100%, 340px);
+  }
+  .hero-sub {
+    font-size: 0.86rem;
+  }
+
+  /* Sectiuni & carduri */
   .story-section {
     grid-template-columns: 1fr;
-    padding: 80px 22px 80px 66px;
-    gap: 28px;
+    min-height: auto;
+    padding: 56px 16px 56px 46px;
+    gap: 20px;
   }
-  .node-dot { left: 26px; top: 96px; }
-  .side-left, .side-right, .side-center { justify-self: stretch; max-width: none; }
-  .hero-bottom-box { margin-top: 120px; }
+  .node-dot {
+    left: 20px;
+    top: 72px;
+    width: 11px;
+    height: 11px;
+  }
+  .side-left, .side-right, .side-center {
+    justify-self: stretch;
+    max-width: none;
+  }
+  .info-card {
+    padding: 22px 20px;
+    border-radius: 14px;
+  }
+  .info-card h2 {
+    font-size: 1.25rem;
+  }
+  .info-card p {
+    font-size: 0.86rem;
+    margin-bottom: 12px;
+  }
+  .proj-body {
+    padding: 18px 20px 20px;
+  }
+
+  /* Impact & Contact */
+  .impact-section {
+    min-height: auto;
+    padding: 80px 16px 64px;
+  }
+  .impact-box {
+    width: 100%;
+    padding: 32px 20px;
+    border-radius: 14px;
+  }
+  .impact-box h2 {
+    font-size: 1.65rem;
+  }
+  .impact-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .btn-blue, .btn-outline {
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer {
+    padding: 18px 16px;
+    font-size: 0.72rem;
+  }
+  .modal-box {
+    padding: 26px 20px;
+  }
 }
