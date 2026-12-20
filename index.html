@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DropSite — Web Design & 3D Interactive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <header class="topbar">
+    <a href="#hero" class="mini-brand">DROPSITE</a>
+    <nav class="top-links">
+      <a href="#servicii">Servicii</a>
+      <a href="#portofoliu">Portofoliu</a>
+      <a href="#proces">Proces</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button type="button" class="top-cta" id="openModalBtn">Discută un proiect</button>
+  </header>
+
+  <!-- Axul central fix prin care cade picatura -->
+  <div class="drop-rail" aria-hidden="true">
+    <div class="beam-track"></div>
+    <div class="beam-glow" id="beamGlow"></div>
+
+    <div class="falling-drop" id="fallingDrop">
+      <svg viewBox="0 0 80 110" width="52" height="72" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="dropBase" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="35%" stop-color="#1d4ed8" />
+            <stop offset="75%" stop-color="#0f296b" />
+            <stop offset="100%" stop-color="#061233" />
+          </linearGradient>
+          <linearGradient id="facetLight" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#2563eb" stop-opacity="0.15" />
+          </linearGradient>
+          <linearGradient id="facetDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0a1f52" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#1e40af" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+        <path d="M40 4 C40 4 8 52 8 72 C8 90.5 22.3 105 40 105 C57.7 105 72 90.5 72 72 C72 52 40 4 40 4 Z" fill="url(#dropBase)" stroke="#93c5fd" stroke-width="1.2" stroke-opacity="0.7" />
+        <polygon points="40,8 22,58 40,68" fill="url(#facetLight)" opacity="0.58" />
+        <polygon points="40,8 58,58 40,68" fill="url(#facetDark)" opacity="0.72" />
+        <polygon points="22,58 12,74 40,68" fill="#1e3a8a" opacity="0.6" />
+        <polygon points="58,58 68,74 40,68" fill="#0b1f54" opacity="0.75" />
+        <polygon points="12,74 40,102 40,68" fill="#3b82f6" opacity="0.38" />
+        <polygon points="68,74 40,102 40,68" fill="#172554" opacity="0.65" />
+        <path d="M24 55 C17 67 16 79 25 90" fill="none" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+        <ellipse cx="32" cy="48" rx="3.2" ry="8" transform="rotate(20 32 48)" fill="#f0f9ff" opacity="0.58" />
+      </svg>
+      <div class="drop-halo"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-lockup">
+        <div class="wordmark">DROPSITE</div>
+        <div class="hero-rule">
+          <span class="rule-line left"></span>
+          <span class="rule-gap"></span>
+          <span class="rule-line right"></span>
+        </div>
+        <div class="hero-bottom-box">
+          <p class="hero-sub">Site-uri construite pe măsură, 3D interactiv și pagini gândite pentru conversie.</p>
+          <p class="scroll-cue">Dă scroll ↓</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICII -->
+    <section class="story-section" id="servicii">
+      <div class="node-dot"></div>
+
+      <article class="info-card side-left reveal spotlight">
+        <span class="tag">01 / SERVICII</span>
+        <h2>Web Design fără șabloane</h2>
+        <p>Pagini de prezentare și landing pages rapide, cu identitate proprie și formulare conectate direct la email.</p>
+        <ul class="clean-list">
+          <li>Design adaptat complet pe mobil</li>
+          <li>Viteză reală de încărcare</li>
+          <li>Structură clară orientată spre clienți</li>
+        </ul>
+      </article>
+
+      <article class="info-card side-right reveal spotlight">
+        <span class="tag">02 / INTERACTIVITATE</span>
+        <h2>3D & Animații din scroll</h2>
+        <p>Animații fluide, prezentări dinamice și funcționalități interactive care fac afacerea să iasă imediat în evidență.</p>
+        <ul class="clean-list">
+          <li>Calculatoare de preț & formulare</li>
+          <li>Optimizare pentru reclame Google Ads</li>
+          <li>Lansare completă cu domeniu & Cloudflare</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- PORTOFOLIU REAL (DOAR CELE 3 SITE-URI LIVE CU VIDEO) -->
+    <section class="story-section portfolio-sec" id="portofoliu">
+      <div class="node-dot"></div>
+
+      <!-- Site Live 1: Ionascu Interior -->
+      <article class="info-card side-left reveal spotlight project-card">
+        <div class="proj-preview">
+          <video src="video_3.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <span class="live-pill"><i></i> LIVE</span>
+        </div>
+        <div class="proj-body">
+          <span class="tag">PROIECT LIVE / 01</span>
+          <h2>Ionașcu Interior</h2>
+          <p>Website de prezentare pentru design interior de lux în Chișinău, cu pachete, calculator de preț, portofoliu și rezervări.</p>
+          <a href="https://www.ionascuinterior.md" target="_blank" rel="noopener noreferrer" class="card-link">Vizitează site-ul ↗</a>
+        </div>
+      </article>
+
+      <!-- Site Live 2: Beauty Studio M. Dicusari -->
+      <article class="info-card side-right reveal spotlight project-card">
+        <div class="proj-preview">
+          <video src="video_2.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <span class="live-pill"><i></i> LIVE</span>
+        </div>
+        <div class="proj-body">
+          <span class="tag">PROIECT LIVE / 02</span>
+          <h2>Beauty Studio M. Dicusari</h2>
+          <p>Platformă elegantă pentru salon de frumusețe, cu listă transparentă de prețuri, galerie, recenzii și programare rapidă.</p>
+          <a href="https://beaty-studio-dicusari.com" target="_blank" rel="noopener noreferrer" class="card-link">Vizitează site-ul ↗</a>
+        </div>
+      </article>
+
+      <!-- Site Live 3: Nalgis Motor (centrat) -->
+      <article class="info-card side-center reveal spotlight project-card">
+        <div class="proj-preview">
+          <video src="video_1.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <span class="live-pill"><i></i> LIVE</span>
+        </div>
+        <div class="proj-body">
+          <span class="tag">PROIECT LIVE / 03</span>
+          <h2>Nalgis Motor</h2>
+          <p>Site comercial pentru service și spălătorie auto în Chișinău, cu tarife clare, galerie foto, hartă și formular de programare.</p>
+          <a href="https://nalgis-motor.md" target="_blank" rel="noopener noreferrer" class="card-link">Vizitează site-ul ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- PROCES -->
+    <section class="story-section" id="proces">
+      <div class="node-dot"></div>
+
+      <article class="info-card side-left reveal spotlight">
+        <span class="tag">03 / PROCES</span>
+        <h2>De la schiță la site live</h2>
+        <p>Stabilim obiectivul, facem un concept vizual clar, construim site-ul și conectăm domeniul prin Cloudflare DNS cu SSL.</p>
+      </article>
+
+      <article class="info-card side-right reveal spotlight">
+        <span class="tag">04 / TRAFIC & CONVERSII</span>
+        <h2>Pregătit pentru reclame</h2>
+        <p>Configurăm tracking-ul de conversii și notificările din formulare ca să nu pierzi niciun lead venit din Google Ads sau social media.</p>
+      </article>
+    </section>
+
+    <!-- IMPACT / CONTACT -->
+    <section class="impact-section" id="contact">
+      <div class="impact-anchor">
+        <div class="splash-ring"></div>
+        <div class="splash-ring delay"></div>
+      </div>
+
+      <div class="impact-box reveal spotlight">
+        <span class="tag">IMPACT</span>
+        <h2>Hai să construim site-ul<br />brandului tău.</h2>
+        <p>Scrie-ne câteva detalii despre afacere sau produs și revenim cu o propunere concretă.</p>
+        <div class="impact-actions">
+          <button type="button" class="btn-blue" id="contactCtaBtn">Solicită ofertă</button>
+          <a href="mailto:contact@dropsite.md" class="btn-outline">contact@dropsite.md</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 DROPSITE</span>
+    <span>Moldova</span>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="leadModal" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Închide">&times;</button>
+      <h3>Proiect nou</h3>
+      <form id="leadForm">
+        <input type="text" id="leadName" placeholder="Numele tău" required />
+        <input type="text" id="leadContact" placeholder="Email sau telefon" required />
+        <textarea id="leadMsg" rows="3" placeholder="Spune-ne pe scurt despre ce proiect este vorba..."></textarea>
+        <button type="submit" class="btn-blue full">Trimite mesajul</button>
+        <p class="form-status" id="formStatus"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
