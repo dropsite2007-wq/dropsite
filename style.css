@@ -669,3 +669,10 @@ main { position: relative; z-index: 20; }
     padding: 26px 20px;
   }
 }
+
+@media (max-width: 900px) {
+  .impact-anchor,
+  .splash-ring {
+    display: none !important;
+  }
+}
