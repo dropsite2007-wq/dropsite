@@ -15,6 +15,9 @@
     <div class="orb orb-2"></div>
   </div>
 
+  <!-- Scena 3D de fundal (particule + profunzime) -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
   <header class="topbar">
     <a href="#hero" class="mini-brand">DROPSITE</a>
     <nav class="top-links">
@@ -26,39 +29,13 @@
     <button type="button" class="top-cta" id="openModalBtn">Discută un proiect</button>
   </header>
 
-  <!-- Axul central fix prin care cade picatura -->
+  <!-- Axul central fix prin care cade picatura 3D -->
   <div class="drop-rail" aria-hidden="true">
     <div class="beam-track"></div>
     <div class="beam-glow" id="beamGlow"></div>
 
     <div class="falling-drop" id="fallingDrop">
-      <svg viewBox="0 0 80 110" width="52" height="72" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="dropBase" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38bdf8" />
-            <stop offset="35%" stop-color="#1d4ed8" />
-            <stop offset="75%" stop-color="#0f296b" />
-            <stop offset="100%" stop-color="#061233" />
-          </linearGradient>
-          <linearGradient id="facetLight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.95" />
-            <stop offset="100%" stop-color="#2563eb" stop-opacity="0.15" />
-          </linearGradient>
-          <linearGradient id="facetDark" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#0a1f52" stop-opacity="0.85" />
-            <stop offset="100%" stop-color="#1e40af" stop-opacity="0.2" />
-          </linearGradient>
-        </defs>
-        <path d="M40 4 C40 4 8 52 8 72 C8 90.5 22.3 105 40 105 C57.7 105 72 90.5 72 72 C72 52 40 4 40 4 Z" fill="url(#dropBase)" stroke="#93c5fd" stroke-width="1.2" stroke-opacity="0.7" />
-        <polygon points="40,8 22,58 40,68" fill="url(#facetLight)" opacity="0.58" />
-        <polygon points="40,8 58,58 40,68" fill="url(#facetDark)" opacity="0.72" />
-        <polygon points="22,58 12,74 40,68" fill="#1e3a8a" opacity="0.6" />
-        <polygon points="58,58 68,74 40,68" fill="#0b1f54" opacity="0.75" />
-        <polygon points="12,74 40,102 40,68" fill="#3b82f6" opacity="0.38" />
-        <polygon points="68,74 40,102 40,68" fill="#172554" opacity="0.65" />
-        <path d="M24 55 C17 67 16 79 25 90" fill="none" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" opacity="0.78" />
-        <ellipse cx="32" cy="48" rx="3.2" ry="8" transform="rotate(20 32 48)" fill="#f0f9ff" opacity="0.58" />
-      </svg>
+      <canvas id="drop3dCanvas"></canvas>
       <div class="drop-halo"></div>
     </div>
   </div>
@@ -84,7 +61,7 @@
     <section class="story-section" id="servicii">
       <div class="node-dot"></div>
 
-      <article class="info-card side-left reveal spotlight">
+      <article class="info-card side-left reveal spotlight tilt-3d">
         <span class="tag">01 / SERVICII</span>
         <h2>Web Design fără șabloane</h2>
         <p>Pagini de prezentare și landing pages rapide, cu identitate proprie și formulare conectate direct la email.</p>
@@ -95,7 +72,7 @@
         </ul>
       </article>
 
-      <article class="info-card side-right reveal spotlight">
+      <article class="info-card side-right reveal spotlight tilt-3d">
         <span class="tag">02 / INTERACTIVITATE</span>
         <h2>3D & Animații din scroll</h2>
         <p>Animații fluide, prezentări dinamice și funcționalități interactive care fac afacerea să iasă imediat în evidență.</p>
@@ -107,12 +84,12 @@
       </article>
     </section>
 
-    <!-- PORTOFOLIU REAL (DOAR CELE 3 SITE-URI LIVE CU VIDEO) -->
+    <!-- PORTOFOLIU REAL -->
     <section class="story-section portfolio-sec" id="portofoliu">
       <div class="node-dot"></div>
 
       <!-- Site Live 1: Ionascu Interior -->
-      <article class="info-card side-left reveal spotlight project-card">
+      <article class="info-card side-left reveal spotlight tilt-3d project-card">
         <div class="proj-preview">
           <video src="video_3.mp4" autoplay loop muted playsinline preload="metadata"></video>
           <span class="live-pill"><i></i> LIVE</span>
@@ -126,7 +103,7 @@
       </article>
 
       <!-- Site Live 2: Beauty Studio M. Dicusari -->
-      <article class="info-card side-right reveal spotlight project-card">
+      <article class="info-card side-right reveal spotlight tilt-3d project-card">
         <div class="proj-preview">
           <video src="video_2.mp4" autoplay loop muted playsinline preload="metadata"></video>
           <span class="live-pill"><i></i> LIVE</span>
@@ -139,8 +116,8 @@
         </div>
       </article>
 
-      <!-- Site Live 3: Nalgis Motor (centrat) -->
-      <article class="info-card side-center reveal spotlight project-card">
+      <!-- Site Live 3: Nalgis Motor -->
+      <article class="info-card side-center reveal spotlight tilt-3d project-card">
         <div class="proj-preview">
           <video src="video_1.mp4" autoplay loop muted playsinline preload="metadata"></video>
           <span class="live-pill"><i></i> LIVE</span>
@@ -158,13 +135,13 @@
     <section class="story-section" id="proces">
       <div class="node-dot"></div>
 
-      <article class="info-card side-left reveal spotlight">
+      <article class="info-card side-left reveal spotlight tilt-3d">
         <span class="tag">03 / PROCES</span>
         <h2>De la schiță la site live</h2>
         <p>Stabilim obiectivul, facem un concept vizual clar, construim site-ul și conectăm domeniul prin Cloudflare DNS cu SSL.</p>
       </article>
 
-      <article class="info-card side-right reveal spotlight">
+      <article class="info-card side-right reveal spotlight tilt-3d">
         <span class="tag">04 / TRAFIC & CONVERSII</span>
         <h2>Pregătit pentru reclame</h2>
         <p>Configurăm tracking-ul de conversii și notificările din formulare ca să nu pierzi niciun lead venit din Google Ads sau social media.</p>
@@ -178,7 +155,7 @@
         <div class="splash-ring delay"></div>
       </div>
 
-      <div class="impact-box reveal spotlight">
+      <div class="impact-box reveal spotlight tilt-3d">
         <span class="tag">IMPACT</span>
         <h2>Hai să construim site-ul<br />brandului tău.</h2>
         <p>Scrie-ne câteva detalii despre afacere sau produs și revenim cu o propunere concretă.</p>
@@ -210,6 +187,8 @@
     </div>
   </div>
 
+  <!-- Three.js CDN -->
+  <script src="https://unpkg.com/three@0.165.0/build/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
