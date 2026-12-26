@@ -1,16 +1,43 @@
-﻿const fallingDrop = document.getElementById('fallingDrop');
+﻿// Smooth Scroll Lenis
+if (window.Lenis) {
+  const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+  function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+}
+
+const oSlot = document.querySelector('.o-slot');
 const beamGlow = document.getElementById('beamGlow');
+const progressBar = document.getElementById('scrollProgress');
+const floatSearch = document.getElementById('floatSearch');
+const floatLaptop = document.getElementById('floatLaptop');
 const sections = document.querySelectorAll('.story-section');
 
-let currentY = 56;
-let targetY = 56;
-let currentScale = 1;
-let targetScale = 1;
-let scrollProgress = 0;
+// Creăm bila unică de sticlă care pornește fix din "o"
+let dropBall = document.getElementById('scrollDropBall');
+if (!dropBall) {
+  dropBall = document.createElement('div');
+  dropBall.id = 'scrollDropBall';
+  document.body.appendChild(dropBall);
+}
 
-// Poziție mouse normalizată (-1 .. 1)
-let mouseX = 0;
-let mouseY = 0;
+let mouseX = 0, mouseY = 0;
+let smoothMX = 0, smoothMY = 0;
+let startRect = { cx: window.innerWidth / 2, cy: window.innerHeight * 0.42, size: 68 };
+
+function measureOSlot() {
+  if (!oSlot) return;
+  const r = oSlot.getBoundingClientRect();
+  // Poziția literei "o" la scrollY = 0
+  startRect = {
+    cx: r.left + r.width / 2,
+    cy: r.top + r.height / 2 + window.scrollY,
+    size: Math.max(44, Math.min(96, r.height * 0.72))
+  };
+}
+
+let scrollProgress = 0;
+let curX = startRect.cx, curY = startRect.cy, curSize = startRect.size;
+
 window.addEventListener('pointermove', (e) => {
   mouseX = (e.clientX / window.innerWidth) * 2 - 1;
   mouseY = (e.clientY / window.innerHeight) * 2 - 1;
@@ -20,210 +47,130 @@ function updateScrollTargets() {
   const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
 
-  if (scrollProgress < 0.14) {
-    targetY = 56 - (scrollProgress / 0.14) * 8;
-  } else if (scrollProgress < 0.82) {
-    targetY = 48;
-  } else {
-    targetY = 48 - ((scrollProgress - 0.82) / 0.18) * 21;
-  }
-
-  targetScale = 1 + Math.sin(scrollProgress * Math.PI) * 0.14;
-  beamGlow.style.height = `${Math.min(100, scrollProgress * 100)}%`;
+  if (progressBar) progressBar.style.width = `${scrollProgress * 100}%`;
+  if (beamGlow) beamGlow.style.height = `${scrollProgress * 100}%`;
 
   const midY = window.innerHeight * 0.5;
   sections.forEach((sec) => {
     const r = sec.getBoundingClientRect();
-    if (r.top < midY && r.bottom > midY) {
-      sec.classList.add('active');
-    } else {
-      sec.classList.remove('active');
-    }
+    sec.classList.toggle('active', r.top < midY && r.bottom > midY);
   });
 }
 
-function animateDropPosition() {
-  currentY += (targetY - currentY) * 0.09;
-  currentScale += (targetScale - currentScale) * 0.09;
-  fallingDrop.style.top = `${currentY}%`;
-  fallingDrop.style.transform = `translate(-50%, -50%) scale(${currentScale.toFixed(3)})`;
-  requestAnimationFrame(animateDropPosition);
+function animateUI() {
+  smoothMX += (mouseX - smoothMX) * 0.06;
+  smoothMY += (mouseY - smoothMY) * 0.06;
+
+  // Faza 0 -> 1 pe primii ~380px de scroll: "o" se desprinde din logo și intră pe axul central
+  const detachT = Math.min(1, Math.max(0, window.scrollY / 380));
+  const easeDetach = detachT * detachT * (3 - 2 * detachT); // smoothstep
+
+  const isMobile = window.innerWidth <= 900;
+  const centerX = isMobile ? 22 : document.documentElement.clientWidth / 2;
+  const targetY = window.innerHeight * 0.5;
+
+  // Punctul de plecare urmărește cuvântul "Dropsite" cât e încă vizibil
+  const oStartX = startRect.cx;
+  const oStartY = startRect.cy - window.scrollY;
+
+  const goalX = oStartX + (centerX - oStartX) * easeDetach;
+  const goalY = oStartY + (targetY - oStartY) * easeDetach;
+
+  // Cât e în logo are mărimea literei "o", iar când cade devine o picătură elegantă de 44px
+  const fallSize = isMobile ? 28 : 44;
+  const goalSize = startRect.size + (fallSize - startRect.size) * easeDetach;
+
+  // Ușoară întindere verticală când cade (efect de picătură lichidă)
+  const stretch = 1 + Math.sin(easeDetach * Math.PI) * 0.22;
+
+  curX += (goalX - curX) * 0.14;
+  curY += (goalY - curY) * 0.14;
+  curSize += (goalSize - curSize) * 0.14;
+
+  dropBall.style.left = `${curX}px`;
+  dropBall.style.top = `${curY}px`;
+  dropBall.style.width = `${curSize}px`;
+  dropBall.style.height = `${curSize}px`;
+  dropBall.style.transform = `translate(-50%, -50%) scaleY(${stretch.toFixed(3)}) scaleX(${(1 / Math.sqrt(stretch)).toFixed(3)})`;
+
+  // Parallax ușor pe elementele din sticlă din Hero
+  if (floatSearch) {
+    floatSearch.style.transform = `translate(${smoothMX * 18}px, ${smoothMY * 12}px)`;
+  }
+  if (floatLaptop) {
+    floatLaptop.style.transform = `perspective(900px) rotateY(${-18 + smoothMX * 8}deg) rotateX(${8 - smoothMY * 6}deg) translate(${smoothMX * -20}px, ${smoothMY * -10}px)`;
+  }
+
+  requestAnimationFrame(animateUI);
 }
 
 window.addEventListener('scroll', updateScrollTargets, { passive: true });
-window.addEventListener('resize', updateScrollTargets);
+window.addEventListener('resize', () => { measureOSlot(); updateScrollTargets(); });
+window.addEventListener('load', () => { measureOSlot(); updateScrollTargets(); });
+
+measureOSlot();
+curX = startRect.cx;
+curY = startRect.cy - window.scrollY;
+curSize = startRect.size;
 updateScrollTargets();
-animateDropPosition();
+animateUI();
 
-// =========================
-// 1. PICĂTURA 3D (THREE.JS)
-// =========================
-if (window.THREE) {
-  const dropCanvas = document.getElementById('drop3dCanvas');
-  const dRenderer = new THREE.WebGLRenderer({ canvas: dropCanvas, alpha: true, antialias: true });
-  dRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  dRenderer.setSize(110, 130, false);
-
-  const dScene = new THREE.Scene();
-  const dCamera = new THREE.PerspectiveCamera(40, 110 / 130, 0.1, 100);
-  dCamera.position.set(0, 0, 5.2);
-
-  // Formă geometrică de picătură (LatheGeometry)
-  const points = [];
-  for (let i = 0; i <= 18; i++) {
-    const t = i / 18;
-    const y = (t - 0.5) * 3.1;
-    // îngustată sus, rotunjită jos
-    const r = Math.sin(Math.pow(1 - t, 0.72) * Math.PI) * 1.08;
-    points.push(new THREE.Vector2(Math.max(0.001, r), y));
-  }
-
-  const dropGeo = new THREE.LatheGeometry(points, 12);
-  const dropMat = new THREE.MeshPhysicalMaterial({
-    color: 0x1d4ed8,
-    emissive: 0x0b2c78,
-    emissiveIntensity: 0.45,
-    metalness: 0.35,
-    roughness: 0.12,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.08,
-    flatShading: true
+// GSAP ScrollTrigger
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.hero-kicker, .wordmark, .hero-bottom-box', {
+    y: 36, opacity: 0, duration: 1.0, stagger: 0.12, ease: 'power3.out',
+    onComplete: measureOSlot
   });
-  const dropMesh = new THREE.Mesh(dropGeo, dropMat);
-  dScene.add(dropMesh);
-
-  // Contur wireframe discret pentru aspect 3D high-tech
-  const wireMat = new THREE.MeshBasicMaterial({
-    color: 0x93c5fd,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.18
+  document.querySelectorAll('.info-card, .impact-box').forEach((el) => {
+    gsap.from(el, {
+      y: 44, opacity: 0, duration: 0.9, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 86%', toggleActions: 'play none none none' }
+    });
   });
-  const wireMesh = new THREE.Mesh(dropGeo, wireMat);
-  wireMesh.scale.setScalar(1.012);
-  dropMesh.add(wireMesh);
-
-  // Lumini
-  dScene.add(new THREE.AmbientLight(0x93c5fd, 0.65));
-  const keyLight = new THREE.DirectionalLight(0xe0f2fe, 2.2);
-  keyLight.position.set(4, 5, 5);
-  dScene.add(keyLight);
-
-  const rimLight = new THREE.PointLight(0x38bdf8, 3.0, 12);
-  rimLight.position.set(-3, -2, 3);
-  dScene.add(rimLight);
-
-  // =========================
-  // 2. FUNDAL 3D (PARTICULE)
-  // =========================
-  const bgCanvas = document.getElementById('bgCanvas');
-  const bgRenderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: false });
-  bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-  bgRenderer.setSize(window.innerWidth, window.innerHeight);
-
-  const bgScene = new THREE.Scene();
-  const bgCamera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
-  bgCamera.position.z = 12;
-
-  const particleCount = 160;
-  const positions = new Float32Array(particleCount * 3);
-  for (let i = 0; i < particleCount; i++) {
-    positions[i * 3] = (Math.random() - 0.5) * 32;
-    positions[i * 3 + 1] = (Math.random() - 0.5) * 28;
-    positions[i * 3 + 2] = (Math.random() - 0.5) * 16;
-  }
-
-  const pGeo = new THREE.BufferGeometry();
-  pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  const pMat = new THREE.PointsMaterial({
-    color: 0x60a5fa,
-    size: 0.085,
-    transparent: true,
-    opacity: 0.45
-  });
-  const particles = new THREE.Points(pGeo, pMat);
-  bgScene.add(particles);
-
-  window.addEventListener('resize', () => {
-    bgCamera.aspect = window.innerWidth / window.innerHeight;
-    bgCamera.updateProjectionMatrix();
-    bgRenderer.setSize(window.innerWidth, window.innerHeight);
-  });
-
-  const clock = new THREE.Clock();
-  function render3D() {
-    const t = clock.getElapsedTime();
-
-    // Rotație continuă + scroll + mouse pe picătura 3D
-    dropMesh.rotation.y = t * 0.65 + scrollProgress * Math.PI * 3.2;
-    dropMesh.rotation.x = Math.sin(t * 0.8) * 0.14 + mouseY * 0.25;
-    dropMesh.rotation.z = mouseX * -0.18;
-    dRenderer.render(dScene, dCamera);
-
-    // Parallax subtil pe particule
-    particles.rotation.y = t * 0.03 + mouseX * 0.08;
-    particles.rotation.x = mouseY * 0.05;
-    particles.position.y = scrollProgress * 6;
-    bgRenderer.render(bgScene, bgCamera);
-
-    requestAnimationFrame(render3D);
-  }
-  render3D();
 }
 
-// =========================
-// 3. REVEAL LA SCROLL
-// =========================
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) entry.target.classList.add('visible');
-  });
-}, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-// =========================
-// 4. SPOTLIGHT + TILT 3D PE CARDURI
-// =========================
+// Spotlight + Tilt 3D
 document.querySelectorAll('.spotlight').forEach((card) => {
   card.addEventListener('pointermove', (e) => {
     const r = card.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
+    const x = e.clientX - r.left, y = e.clientY - r.top;
     card.style.setProperty('--mx', `${x}px`);
     card.style.setProperty('--my', `${y}px`);
-
     if (card.classList.contains('tilt-3d') && window.innerWidth > 900) {
-      const rx = ((y / r.height) - 0.5) * -8;
-      const ry = ((x / r.width) - 0.5) * 8;
-      card.style.transform = `perspective(950px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+      const rx = ((y / r.height) - 0.5) * -6;
+      const ry = ((x / r.width) - 0.5) * 6;
+      card.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
     }
   });
-
   card.addEventListener('pointerleave', () => {
-    if (card.classList.contains('tilt-3d')) {
-      card.style.transform = '';
-    }
+    if (card.classList.contains('tilt-3d')) card.style.transform = '';
   });
 });
 
-// =========================
-// 5. MODAL CONTACT
-// =========================
+// Butoane magnetice
+document.querySelectorAll('.magnetic').forEach((btn) => {
+  btn.addEventListener('pointermove', (e) => {
+    const r = btn.getBoundingClientRect();
+    btn.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * 0.2).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * 0.2).toFixed(1)}px)`;
+  });
+  btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+});
+
+// Modal
 const modal = document.getElementById('leadModal');
 const form = document.getElementById('leadForm');
 const statusEl = document.getElementById('formStatus');
-
 const openModal = () => { modal.classList.add('active'); modal.setAttribute('aria-hidden', 'false'); };
 const closeModal = () => { modal.classList.remove('active'); modal.setAttribute('aria-hidden', 'true'); statusEl.textContent = ''; };
-
 document.getElementById('openModalBtn').addEventListener('click', openModal);
 document.getElementById('contactCtaBtn').addEventListener('click', openModal);
 document.getElementById('closeModalBtn').addEventListener('click', closeModal);
 modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const name = document.getElementById('leadName').value.trim();
   statusEl.textContent = `Mulțumim, ${name}! Cererea ta a fost înregistrată.`;
   setTimeout(() => { form.reset(); closeModal(); }, 1600);
 });
+

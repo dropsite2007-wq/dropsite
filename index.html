@@ -3,55 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DropSite — Web Design & 3D Interactive</title>
+  <title>Dropsite — Web Design & 3D Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Lumină de studio alb-perlată -->
   <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
+    <div class="light-spot spot-1"></div>
+    <div class="light-spot spot-2"></div>
   </div>
 
-  <!-- Scena 3D de fundal (particule + profunzime) -->
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
-
+  <!-- Header Minimal Glass -->
   <header class="topbar">
-    <a href="#hero" class="mini-brand">DROPSITE</a>
+    <a href="#hero" class="mini-brand">Dropsite</a>
     <nav class="top-links">
       <a href="#servicii">Servicii</a>
       <a href="#portofoliu">Portofoliu</a>
       <a href="#proces">Proces</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button type="button" class="top-cta" id="openModalBtn">Discută un proiect</button>
+    <button type="button" class="top-cta magnetic" id="openModalBtn">Discută un proiect</button>
   </header>
 
-  <!-- Axul central fix prin care cade picatura 3D -->
+  <!-- Axul central de sticlă + Picătura 3D -->
   <div class="drop-rail" aria-hidden="true">
-    <div class="beam-track"></div>
-    <div class="beam-glow" id="beamGlow"></div>
-
+    <div class="glass-trail"></div>
+    <div class="glass-trail-active" id="beamGlow"></div>
     <div class="falling-drop" id="fallingDrop">
       <canvas id="drop3dCanvas"></canvas>
-      <div class="drop-halo"></div>
+      <div class="drop-shadow-floor"></div>
     </div>
   </div>
 
   <main>
-    <!-- HERO -->
+    <!-- HERO EXACT DUPĂ LOGO -->
     <section class="hero" id="hero">
-      <div class="hero-lockup">
-        <div class="wordmark">DROPSITE</div>
-        <div class="hero-rule">
-          <span class="rule-line left"></span>
-          <span class="rule-gap"></span>
-          <span class="rule-line right"></span>
+      <!-- Elemente plutitoare din sticlă (ca în logo) -->
+      <div class="glass-float glass-search" id="floatSearch" aria-hidden="true">
+        <span class="search-line"></span>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M16.5 16.5L21 21" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div class="glass-float glass-laptop" id="floatLaptop" aria-hidden="true">
+        <div class="laptop-screen">
+          <svg class="cursor-icon" viewBox="0 0 24 24" width="26" height="26" fill="rgba(255,255,255,0.85)" stroke="rgba(15,23,42,0.3)" stroke-width="1.2">
+            <path d="M5 3l14 9-6.5 1.5L9.5 20z" />
+          </svg>
         </div>
+        <div class="laptop-base"></div>
+      </div>
+
+      <div class="hero-lockup">
+        <p class="hero-kicker">STUDIO DIGITAL · MOLDOVA</p>
+        <h1 class="wordmark">Dr<span class="o-slot">o</span>psite</h1>
         <div class="hero-bottom-box">
-          <p class="hero-sub">Site-uri construite pe măsură, 3D interactiv și pagini gândite pentru conversie.</p>
+          <p class="hero-sub">Site-uri construite pe măsură, sticlă &amp; 3D interactiv, gândite pentru conversie reală.</p>
           <p class="scroll-cue">Dă scroll ↓</p>
         </div>
       </div>
@@ -61,25 +75,25 @@
     <section class="story-section" id="servicii">
       <div class="node-dot"></div>
 
-      <article class="info-card side-left reveal spotlight tilt-3d">
+      <article class="info-card side-left spotlight tilt-3d">
         <span class="tag">01 / SERVICII</span>
         <h2>Web Design fără șabloane</h2>
-        <p>Pagini de prezentare și landing pages rapide, cu identitate proprie și formulare conectate direct la email.</p>
+        <p>Pagini de prezentare și landing pages ultra-curate, rapide, cu identitate proprie și formulare conectate direct la email.</p>
         <ul class="clean-list">
-          <li>Design adaptat complet pe mobil</li>
+          <li>Design adaptat impecabil pe mobil</li>
           <li>Viteză reală de încărcare</li>
           <li>Structură clară orientată spre clienți</li>
         </ul>
       </article>
 
-      <article class="info-card side-right reveal spotlight tilt-3d">
+      <article class="info-card side-right spotlight tilt-3d">
         <span class="tag">02 / INTERACTIVITATE</span>
-        <h2>3D & Animații din scroll</h2>
-        <p>Animații fluide, prezentări dinamice și funcționalități interactive care fac afacerea să iasă imediat în evidență.</p>
+        <h2>3D &amp; Animații din scroll</h2>
+        <p>Transparență de sticlă, micro-interacțiuni fluide și funcționalități care fac afacerea să iasă imediat în evidență.</p>
         <ul class="clean-list">
-          <li>Calculatoare de preț & formulare</li>
+          <li>Calculatoare de preț &amp; formulare</li>
           <li>Optimizare pentru reclame Google Ads</li>
-          <li>Lansare completă cu domeniu & Cloudflare</li>
+          <li>Lansare completă cu domeniu &amp; Cloudflare</li>
         </ul>
       </article>
     </section>
@@ -88,8 +102,7 @@
     <section class="story-section portfolio-sec" id="portofoliu">
       <div class="node-dot"></div>
 
-      <!-- Site Live 1: Ionascu Interior -->
-      <article class="info-card side-left reveal spotlight tilt-3d project-card">
+      <article class="info-card side-left spotlight tilt-3d project-card">
         <div class="proj-preview">
           <video src="video_3.mp4" autoplay loop muted playsinline preload="metadata"></video>
           <span class="live-pill"><i></i> LIVE</span>
@@ -102,8 +115,7 @@
         </div>
       </article>
 
-      <!-- Site Live 2: Beauty Studio M. Dicusari -->
-      <article class="info-card side-right reveal spotlight tilt-3d project-card">
+      <article class="info-card side-right spotlight tilt-3d project-card">
         <div class="proj-preview">
           <video src="video_2.mp4" autoplay loop muted playsinline preload="metadata"></video>
           <span class="live-pill"><i></i> LIVE</span>
@@ -116,8 +128,7 @@
         </div>
       </article>
 
-      <!-- Site Live 3: Nalgis Motor -->
-      <article class="info-card side-center reveal spotlight tilt-3d project-card">
+      <article class="info-card side-center spotlight tilt-3d project-card">
         <div class="proj-preview">
           <video src="video_1.mp4" autoplay loop muted playsinline preload="metadata"></video>
           <span class="live-pill"><i></i> LIVE</span>
@@ -135,14 +146,14 @@
     <section class="story-section" id="proces">
       <div class="node-dot"></div>
 
-      <article class="info-card side-left reveal spotlight tilt-3d">
+      <article class="info-card side-left spotlight tilt-3d">
         <span class="tag">03 / PROCES</span>
         <h2>De la schiță la site live</h2>
-        <p>Stabilim obiectivul, facem un concept vizual clar, construim site-ul și conectăm domeniul prin Cloudflare DNS cu SSL.</p>
+        <p>Stabilim obiectivul, creăm conceptul vizual, construim site-ul și conectăm domeniul prin Cloudflare DNS cu SSL.</p>
       </article>
 
-      <article class="info-card side-right reveal spotlight tilt-3d">
-        <span class="tag">04 / TRAFIC & CONVERSII</span>
+      <article class="info-card side-right spotlight tilt-3d">
+        <span class="tag">04 / TRAFIC &amp; CONVERSII</span>
         <h2>Pregătit pentru reclame</h2>
         <p>Configurăm tracking-ul de conversii și notificările din formulare ca să nu pierzi niciun lead venit din Google Ads sau social media.</p>
       </article>
@@ -155,21 +166,21 @@
         <div class="splash-ring delay"></div>
       </div>
 
-      <div class="impact-box reveal spotlight tilt-3d">
+      <div class="impact-box spotlight tilt-3d">
         <span class="tag">IMPACT</span>
         <h2>Hai să construim site-ul<br />brandului tău.</h2>
-        <p>Scrie-ne câteva detalii despre afacere sau produs și revenim cu o propunere concretă.</p>
+        <p>Scrie-ne câteva detalii despre afacere și revenim cu o propunere concretă.</p>
         <div class="impact-actions">
-          <button type="button" class="btn-blue" id="contactCtaBtn">Solicită ofertă</button>
-          <a href="mailto:contact@dropsite.md" class="btn-outline">contact@dropsite.md</a>
+          <button type="button" class="btn-dark magnetic" id="contactCtaBtn">Solicită ofertă</button>
+          <a href="mailto:contact@dropsite.md" class="btn-glass magnetic">contact@dropsite.md</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <span>© 2026 DROPSITE</span>
-    <span>Moldova</span>
+    <span>© 2026 Dropsite</span>
+    <span>Chișinău · Moldova</span>
   </footer>
 
   <!-- Modal -->
@@ -181,14 +192,16 @@
         <input type="text" id="leadName" placeholder="Numele tău" required />
         <input type="text" id="leadContact" placeholder="Email sau telefon" required />
         <textarea id="leadMsg" rows="3" placeholder="Spune-ne pe scurt despre ce proiect este vorba..."></textarea>
-        <button type="submit" class="btn-blue full">Trimite mesajul</button>
+        <button type="submit" class="btn-dark full">Trimite mesajul</button>
         <p class="form-status" id="formStatus"></p>
       </form>
     </div>
   </div>
 
-  <!-- Three.js CDN -->
-  <script src="https://unpkg.com/three@0.165.0/build/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
